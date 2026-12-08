@@ -18,7 +18,7 @@ resource "docker_image" "pg" {
 }
 
 module "pg" {
-  source   = "./modules/pg-instance"
+  source = "git::https://github.com/istanevit/terraform-docker-postgres.git//modules/pg-instance?ref=v1.0.0"
   for_each = local.active
 
   name     = "${var.name_prefix}-${each.key}"
