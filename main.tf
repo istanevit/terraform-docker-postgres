@@ -1,4 +1,6 @@
 terraform {
+  required_version = ">= 1.9"
+
   required_providers {
     docker = {
       source  = "kreuzwerker/docker"
@@ -18,7 +20,7 @@ resource "docker_image" "pg" {
 }
 
 module "pg" {
-  source = "git::https://github.com/istanevit/terraform-docker-postgres.git//modules/pg-instance?ref=v1.0.0"
+  source   = "git::https://github.com/istanevit/terraform-docker-postgres.git//modules/pg-instance?ref=c2b65755807414e376686bcba863d7201055c3dc" # v1.0.0
   for_each = local.active
 
   name     = "${var.name_prefix}-${each.key}"
