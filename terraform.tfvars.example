@@ -1,0 +1,7 @@
+name_prefix = "lab"
+instances = {
+  primary = { port = 5433, enabled = true }
+  test    = { port = 5434, enabled = false }
+  dev     = { port = 5435, enabled = true }
+  qa      = { port = 5436, enabled = true }
+}
